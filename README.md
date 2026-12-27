@@ -38,18 +38,22 @@ The thresholds are judgment calls checked on synthetic trader profiles. They are
 
 ## Run it
 
-It is a static page with no build step: `index.html` (layout and styles), `sample.js` (the made-up demo trades) and `app.js` (the importer and the scoring rules). Keep the three files together.
+It is a static page with no build step, in `public/tools/trader-dna/`: `index.html` (layout and styles), `sample.js` (the made-up demo trades) and `app.js` (the importer and the scoring rules). Keep the three files together.
 
 ```
-open index.html
+open public/tools/trader-dna/index.html
 ```
 
 You can also host it on any static host. For GitHub Pages: Settings, Pages, deploy from branch `main` and folder `/ (root)`.
 
 ## Privacy
 
-The page makes no network requests with your data. The only external resource is the SheetJS Excel reader, loaded from cdnjs, and it never receives your file. To work fully offline, download `xlsx.full.min.js` (SheetJS 0.18.5), put it next to `index.html` and change the script tag in the `<head>` to point to it.
+The page makes no network requests with your data. The only external resource is the SheetJS Excel reader, loaded from cdnjs, and it never receives your file. To work fully offline, download `xlsx.full.min.js` (SheetJS 0.18.5), put it next to `public/tools/trader-dna/index.html` and change the script tag in the `<head>` to point to it.
 
 ## Disclaimer
 
 This is a behavioural tool for learning about your own habits. It is not investment advice.
+
+## Hosting
+
+The site is a Cloudflare Worker with static assets, built from this repo on every push to `main`. It is served at `debojitbanik.com/tools/trader-dna/`. The deploy command is `npx wrangler deploy --assets=./public --name trader-dna`.
